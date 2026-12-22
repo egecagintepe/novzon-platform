@@ -1,112 +1,492 @@
-# NovZon
+<div align="center">
 
-**Stories, reading and the communities around them.**
+<img src="assets/banner.svg" alt="NovZon" width="100%"/>
 
-[Explore NovZon](https://novzon.net) · [Get the Android app](https://novzon.net/android/) · [Developer portal](https://novzon.net/developers/)
+### Hikâyenin yeni evi.
 
-NovZon brings serialized fiction, original writing, anime, comics and entertainment news into a connected product family. Readers can discover a series, keep a personal library, continue reading and join the conversation around the works they follow.
+Roman, özgün kurgu, anime, çizgi roman, haber ve topluluk — **tek hesap, tek kütüphane, tek evren.**
 
-The platform is built primarily for Turkish-speaking readers and creators, with English-language surfaces available in parts of the experience.
+[**🌐 novzon.net**](https://novzon.net) · [**📱 Android**](https://novzon.net/android/) · [**🧩 Geliştirici Portalı**](https://novzon.net/developers/)
 
-This repository is NovZon's **public product showcase**. It describes what people can use and the product decisions behind it. The production source code is private.
+![Platform](https://img.shields.io/badge/platform-Web%20%7C%20Android-1f6feb?style=flat-square)
+![Dil](https://img.shields.io/badge/dil-T%C3%BCrk%C3%A7e%20%7C%20English-e5484d?style=flat-square)
+![Ürün](https://img.shields.io/badge/%C3%BCr%C3%BCn-11%20ba%C4%9Flant%C4%B1l%C4%B1%20deneyim-f5a623?style=flat-square)
+![Durum](https://img.shields.io/badge/durum-canl%C4%B1-2ea043?style=flat-square)
+![Repo](https://img.shields.io/badge/repo-vitrin%20(kaynak%20kod%20i%C3%A7ermez)-6e7781?style=flat-square)
 
-## Read on the web. Continue on Android.
+</div>
 
-NovZon Mobile brings the core reading experience to a dedicated Android application.
+> **Bu repo bir vitrindir.** NovZon'u bir ürünün kutusu gibi gösterir: dış tasarım, yetenekler, büyük resim.
+> Kaynak kod, iç mimari, altyapı ve operasyon ayrıntıları bilinçli olarak burada **yoktur** — bir telefonun kutusunda ekranı ve kamerayı görüp devre kartını görmemeniz gibi.
 
-- **Discover your next series.** Browse the catalog, search titles and explore collections.
-- **Choose how you read.** ReaderZon and Classic Reader offer different reading layouts, with adjustable typography and themes.
-- **Keep your place.** Your signed-in library, chapter progress and reading history connect with your NovZon account.
-- **Stay in the conversation.** Read and write comments, reply with spoiler controls and participate in NEXA discussions.
-- **Make your profile your own.** Follow your reading activity, collect badges and use profile customization through ZON Market.
+---
 
-[Visit the official Android download page](https://novzon.net/android/) for the current release and installation instructions.
+## İçindekiler
 
-The Android app focuses on reading, discovery and community. Authoring tools and other NovZon products have their own web experiences. Android availability does not imply an iOS or app-store release.
+1. [Neden NovZon?](#neden-novzon)
+2. [Evren haritası](#evren-haritası)
+3. [Ürünlere yakından bakış](#ürünlere-yakından-bakış)
+4. [Yolculuk: okurdan yazara](#yolculuk-okurdan-yazara)
+5. [Büyük resim mimari](#büyük-resim-mimari)
+6. [Bir içeriğin hayatı](#bir-içeriğin-hayatı)
+7. [Cihazlar arası senkron](#cihazlar-arası-senkron)
+8. [Akıllı katman — matematiksel sezgi](#akıllı-katman--matematiksel-sezgi)
+9. [Tasarım ilkeleri](#tasarım-ilkeleri)
+10. [Teknoloji — çok kısa](#teknoloji--çok-kısa)
+11. [Güven ve gizlilik](#güven-ve-gizlilik)
+12. [Sık sorulanlar](#sık-sorulanlar)
+13. [Yol haritası](#yol-haritası)
+14. [İletişim](#iletişim)
 
-## A product family built around stories
+---
 
-| Product | What you can do |
+## Neden NovZon?
+
+Bugün bir hikâyeyi sevmek için birkaç farklı uygulama, birkaç farklı hesap ve dağınık bir topluluk gerekiyor.
+NovZon bu parçaları **tek bir yerde** birleştirir.
+
+| Dağınık dünya | NovZon |
 |---|---|
-| **NovZon** | Discover web novels and light novels, read chapters and organize a personal library |
-| **OriZon** | Discover original fiction and follow the people writing it |
-| **Studio** | Write chapters, plan a story and organize its characters, places and continuity |
-| **AniZon** | Explore anime, browse schedules, manage a watchlist and view episodes where a source is available |
-| **ComiZon** | Read manga, manhwa and webtoons in layouts suited to illustrated storytelling |
-| **ZonNews** | Follow news across anime, novels, comics, games and related entertainment |
-| **NEXA** | Discuss stories, share interpretations and take part in community conversations |
-| **Academy** | Work through writing material and structured creative exercises |
+| Her içerik türü için ayrı uygulama | Tek evren, tek giriş |
+| Kütüphane ve ilerleme cihaza bağlı | Web ve Android'de aynı ilerleme |
+| Okur ve yazar ayrı dünyalar | Aynı kapıdan hem okur hem yazar |
+| Tartışma başka platformda | Tartışma içeriğin hemen yanında |
+| Yabancı içerik, yabancı arayüz | Türkçe öncelikli deneyim |
 
-These products share relevant account and community features while retaining interfaces suited to their purpose. Reading a chapter, planning a fictional world and managing an anime watchlist should each feel natural.
+```mermaid
+mindmap
+  root((NovZon))
+    Oku
+      Romanlar
+      Özgün Kurgu
+      Çizgi Roman
+    İzle
+      Anime
+      Bölüm Takibi
+    Yaz
+      Yazar Stüdyosu
+      Akademi
+    Konuş
+      Topluluk
+      Okuma Odaları
+      Discord
+    Haberdar Ol
+      Eğlence Haberleri
+```
 
-## Reading comes first
+---
 
-The core NovZon experience centers on the relationship between a reader and a series: finding something worth reading, keeping track of it and returning without losing context.
+## Evren haritası
 
-Catalog discovery, reading preferences, personal shelves and account-linked progress support that flow. Comments and discussion give readers a place to exchange interpretations. Profiles, badges and reading activity add continuity around the experience.
+| Ürün | Ne yapar? | Nerede? |
+|---|---|---|
+| 📖 **NovZon / ReaderZon** | Roman ve seri keşfi, bölüm okuma, kütüphane, ilerleme | Web · Android |
+| ✍️ **OriZon & Studio** | Özgün kurgu yayımlama, yazar çalışma alanı | Web |
+| 🎞️ **AniZon** | Anime keşfi, yayın takvimi, izleme listesi, tartışma | Web |
+| 🖋️ **Fansub Stüdyosu** | Katkıcılar için çeviri ve altyazı iş akışları | Yetkili kullanıcılar |
+| 🗂️ **ComiZon** | Manga, manhwa, webtoon okuma ve yayın | Web |
+| 📰 **ZonNews** | Eğlence dünyasından haberler | Web |
+| 💬 **NEXA** | Tartışma, yanıt, oylama, topluluk | Web · Android |
+| 🎓 **Academy** | Yazarlık kursları, alıştırmalar, değerlendirme | Web |
+| 🛋️ **Okuma Odaları** | Birlikte okuma, canlı sohbet | Web |
+| 🤖 **Zonış** | Discord hesap bağlama, topluluk asistanı | Discord |
+| 📱 **NovZon Mobile** | Okuma, keşif, kütüphane, NEXA, profil | Android |
 
-The web and Android applications are designed for different interaction patterns while connecting to the same account. Mobile is a focused reading companion, with its own navigation and reader controls.
+```mermaid
+quadrantChart
+    title Ürünlerin odağı
+    x-axis Tüketmek --> Üretmek
+    y-axis Bireysel --> Topluluk
+    quadrant-1 Birlikte üret
+    quadrant-2 Birlikte tüket
+    quadrant-3 Tek başına tüket
+    quadrant-4 Tek başına üret
+    NovZon Okuma: [0.18, 0.30]
+    AniZon: [0.22, 0.50]
+    ZonNews: [0.15, 0.25]
+    NEXA: [0.45, 0.90]
+    Okuma Odaları: [0.20, 0.85]
+    OriZon Studio: [0.88, 0.55]
+    Fansub: [0.75, 0.75]
+    Academy: [0.80, 0.30]
+```
 
-## From an idea to a published story
+> Konumlar ürün felsefesini anlatan yaklaşık yerleşimlerdir, ölçüm değildir.
 
-**OriZon** is the home for original fiction. **Studio** is the workspace behind it.
+---
 
-Writers can develop chapters alongside the information that holds a story together: character profiles, relationships, world references, plot events and a canon wiki. Visual planning tools complement the editor, helping authors move between prose and the broader structure of a project.
+## Ürünlere yakından bakış
 
-AI-assisted tools can work with that project context. The author remains responsible for the text and publication decisions.
+<details open>
+<summary><b>📖 NovZon / ReaderZon — okuma çekirdeği</b></summary>
 
-[Explore OriZon](https://novzon.net/orizon/)
+- Seri → Roman → Bölüm hiyerarşisiyle düzenli keşif
+- Rahat okuma: yazı boyutu, tema ve satır aralığı ayarları
+- Kişisel kütüphane ve kaldığın yerden devam
+- Web ve Android'de aynı ilerleme
+</details>
 
-## Anime and illustrated stories
+<details>
+<summary><b>✍️ OriZon & Studio — yazarlar için</b></summary>
 
-**AniZon** combines discovery, seasonal schedules, watchlists, ratings and discussion. Available episode sources connect discovery to viewing. Contributor tools support the people preparing and managing releases.
+- Özgün kurgu için ayrı vitrin: OriZon
+- Yetkili yazarlara özel çalışma alanı: Studio
+- Bölüm bölüm yayın, okur geri bildirimi
+- Yazarın içeriği yazarındır
+</details>
 
-**ComiZon** provides a separate home for manga, manhwa and webtoons. Its reading modes accommodate both continuous vertical artwork and page-oriented stories, while series and chapter navigation keep the publication easy to follow.
+<details>
+<summary><b>🎞️ AniZon — anime evi</b></summary>
 
-[Explore AniZon](https://novzon.net/anizon/) · [Explore ComiZon](https://novzon.net/comizon/)
+- Keşif, sezon takvimi, izleme listesi
+- Bölüm sayfaları ve puanlama
+- Her bölümün altında tartışma
+- Katkıcılar için Fansub Stüdyosu
+</details>
 
-## News with a place in the wider catalog
+<details>
+<summary><b>🗂️ ComiZon — görsel hikâyeler</b></summary>
 
-**ZonNews** covers the subjects readers already follow: novels, anime, comics, games and related entertainment.
+- Manga, manhwa ve webtoon okuma
+- Dikey kaydırmaya uygun okuyucu
+- Yayın iş akışları
+</details>
 
-The product combines article discovery, categories and feeds with a publishing process that includes source review and editorial controls. Automated assistance supports preparation and translation; it does not remove the need to evaluate sources or correct mistakes.
+<details>
+<summary><b>💬 NEXA — topluluk</b></summary>
 
-[Read ZonNews](https://novzon.net/news/)
+- Konular, yanıtlar, oylama
+- Adil sıralama (bkz. [Wilson skoru](#4-topluluk-sıralaması))
+- Türkçe ve İngilizce varyantlar
+- Mobil entegrasyon
+</details>
 
-## Community beyond the comment section
+<details>
+<summary><b>🎓 Academy · 🛋️ Okuma Odaları · 🤖 Zonış · 📰 ZonNews</b></summary>
 
-**NEXA** gives discussions their own space, with topics, nested replies and voting. Reading Rooms support shared reading sessions and conversation. **Zonış** connects parts of the NovZon community experience with Discord.
+- **Academy:** kurslar, alıştırmalar ve yardımcı değerlendirme
+- **Okuma Odaları:** aynı bölümü birlikte oku, canlı sohbet et
+- **Zonış:** Discord hesabını bağla, toplulukta asistan al
+- **ZonNews:** eğlence haberleri, kategoriler, akışlar
+</details>
 
-A shared identity lets participation carry across relevant surfaces without requiring each product to become a separate social network.
+---
 
-[Visit NEXA](https://novzon.net/nexa/)
+## Yolculuk: okurdan yazara
 
-## For developers and collaborators
+NovZon'un temel iddiası: **tüketici ile üretici aynı kapıdan girer.**
 
-NovZon is an independently developed, multi-product publishing platform. Its engineering serves a few practical product requirements:
+```mermaid
+journey
+    title Bir NovZon kullanıcısının yolculuğu
+    section Keşfet
+      Ana sayfada seri bul: 5: Okur
+      Bölüm önizlemesi oku: 5: Okur
+    section Bağlan
+      Kütüphaneye ekle: 5: Okur
+      Topluluğa katıl: 4: Okur
+    section Üret
+      İlk hikâyeni yayımla: 4: Yazar
+      Geri bildirim al: 5: Yazar
+```
 
-- **Continuity:** readers should be able to return to their library and progress across supported clients.
-- **Purposeful interfaces:** a reader, author workspace and media catalog need different interaction patterns.
-- **Connected participation:** identity, notifications and community features should work together.
-- **Controlled publication:** assisted content workflows need review, clear states and recovery when processing is interrupted.
-- **Clear integration boundaries:** public discovery data and private reading or account data have different access requirements.
+```mermaid
+flowchart LR
+    A([Ziyaretçi]) --> B[Keşfet]
+    B --> C[Hesap oluştur]
+    C --> D[Kütüphane]
+    D --> E[Oku / İzle]
+    E --> F[Tartış]
+    F --> G{Yazmak ister mi?}
+    G -- Evet --> H[Stüdyo]
+    H --> I[Yayımla]
+    I --> B
+    G -- Hayır --> E
+```
 
-The [developer portal](https://novzon.net/developers/) describes the public API. Its purpose is metadata and discovery integration, not bulk chapter-text distribution or access to private platform internals.
+---
 
-This showcase does not publish source files, internal architecture diagrams, deployment procedures, proprietary workflows or operational security details. For collaboration or product inquiries, contact the maintainer.
+## Büyük resim mimari
 
-## Availability and ongoing work
+Yalnızca **katmanların adı** ve aralarındaki **yön**. İç yapı, servisler ve altyapı paylaşılmaz.
 
-NovZon continues to evolve. The website and official Android page are the reference points for current user-facing availability; this overview is not a promise that every product has identical features on every device.
+```mermaid
+flowchart TB
+    subgraph Istemciler["Deneyim Katmanı"]
+        W[Web Uygulamaları]
+        M[Android Uygulaması]
+        D[Discord]
+    end
 
-Audio and interactive-fiction work remain separate from the released core experience. **VOICE is feature-gated**, and **Multiverse remains a private-alpha project**. They are not presented here as generally available products.
+    subgraph Cekirdek["Platform Çekirdeği"]
+        K[Kimlik ve Hesap]
+        I[İçerik ve Yayın]
+        T[Topluluk]
+        Z[Akıllı Katman]
+    end
 
-Product overview updated **22 October 2026**.
+    subgraph Temel["Temel"]
+        V[(Veri)]
+        S[Medya ve Depolama]
+    end
 
-## About
+    W --> K
+    M --> K
+    D --> K
+    K --> I
+    K --> T
+    I --> Z
+    T --> Z
+    I --> V
+    T --> V
+    I --> S
+```
 
-Created and maintained by **Ege Çağın Tepe**.
+| İlke | Anlamı |
+|---|---|
+| **Tek kimlik** | Bir hesap, her ürün |
+| **Ortak çekirdek** | Ürünler birbirinden öğrenir, yeniden icat etmez |
+| **Çok istemci** | Web, mobil ve topluluk araçları aynı gerçeği görür |
+| **Güvenli varsayılan** | Yeni özellikler önce kapalı, hazır olunca açık |
 
-[NovZon](https://novzon.net) · [GitHub](https://github.com/egecagintepe) · [LinkedIn](https://www.linkedin.com/in/egecagintepe/) · [Email](mailto:napryzon@gmail.com)
+---
 
-NovZon is a proprietary platform. This repository is a public presentation of the product and does not grant a license to its production source code.
+## Bir içeriğin hayatı
+
+Bir bölüm, yazarın taslağından okurun ekranına kadar şu durumlardan geçer:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Taslak
+    Taslak --> Incelemede: Yazar gönderir
+    Incelemede --> Taslak: Düzeltme istenir
+    Incelemede --> Yayinda: Onaylanır
+    Yayinda --> Guncellendi: Yazar düzenler
+    Guncellendi --> Yayinda
+    Yayinda --> Arsivde: Kaldırılır
+    Arsivde --> [*]
+```
+
+---
+
+## Cihazlar arası senkron
+
+Telefonda bıraktığın yerden bilgisayarda devam etmek, sıradan görünür ama arkasında net bir kural vardır.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Okur
+    participant Mobil as Android
+    participant Cekirdek as NovZon Çekirdeği
+    participant Web as Web
+
+    Okur->>Mobil: Bölüm 12'yi %60 okur
+    Mobil->>Cekirdek: İlerleme kaydı
+    Cekirdek-->>Mobil: Onay
+    Okur->>Web: Giriş yapar
+    Web->>Cekirdek: Son ilerleme?
+    Cekirdek-->>Web: Bölüm 12, %60
+    Web-->>Okur: "Kaldığın yerden devam et"
+```
+
+---
+
+## Akıllı katman — matematiksel sezgi
+
+NovZon'un "sana göre" hissi, birkaç sade fikre dayanır.
+Aşağıdakiler **kavramsal modellerdir**: mantığı anlatır, üretimdeki gerçek parametre ve ağırlıkları temsil etmez.
+
+### 1) Keşif skoru
+
+Bir içeriğin sizin için uygunluğu, birkaç sinyalin ağırlıklı birleşimidir:
+
+$$
+S(u,i)=\alpha\,\text{ilgi}(u,i)+\beta\,\text{taze}(i)+\gamma\,\text{kalite}(i)+\delta\,\text{sosyal}(u,i),\qquad \alpha+\beta+\gamma+\delta=1
+$$
+
+| Terim | Ne ölçer? |
+|---|---|
+| $\text{ilgi}$ | Zevkine yakınlık |
+| $\text{taze}$ | Ne kadar yeni |
+| $\text{kalite}$ | Genel beğeni |
+| $\text{sosyal}$ | Çevrenin ilgisi |
+
+### 2) Tazelik: zamanla sönen ilgi
+
+$$
+\text{taze}(i)=e^{-\lambda\,\Delta t_i},\qquad t_{1/2}=\frac{\ln 2}{\lambda}
+$$
+
+Örnek: $\lambda=0.1$ ve $\Delta t$ gün cinsinden olsun. Yarı ömür $\approx 6{,}93$ gündür.
+
+```mermaid
+xychart-beta
+    title "Tazelik eğrisi, λ = 0.1"
+    x-axis "Gün" [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    y-axis "taze(i)" 0 --> 1
+    line [1, 0.905, 0.819, 0.741, 0.670, 0.607, 0.549, 0.497, 0.449, 0.407, 0.368]
+```
+
+### 3) Okuma ilerlemesi
+
+$$
+p_{\text{bölüm}}=\frac{\text{okunan}}{\text{toplam}},\qquad
+P_{\text{seri}}=\frac{1}{N}\sum_{k=1}^{N}p_k
+$$
+
+Cihazlar çakışırsa "son yazan" değil, **en ileri okunan** kazanır:
+
+$$
+p^{*}=\max\left(p_{\text{web}},\,p_{\text{mobil}}\right)
+$$
+
+### 4) Topluluk sıralaması
+
+Yalnızca oy sayısı yanıltıcıdır: 1 oyla %100 olumlu bir yanıt, 100 oyla %80 olumlu bir yanıttan iyi sayılmamalı.
+Bu yüzden güven aralığının alt sınırı (Wilson) kullanılır:
+
+$$
+W=\frac{\hat p+\dfrac{z^2}{2n}-z\sqrt{\dfrac{\hat p(1-\hat p)}{n}+\dfrac{z^2}{4n^2}}}{1+\dfrac{z^2}{n}}
+$$
+
+$\hat p$ olumlu oy oranı, $n$ toplam oy, $z=1{,}96$ (%95 güven). Hesaplanmış örnekler:
+
+| Olumlu / Toplam | Ham oran | Wilson $W$ | Sıra |
+|---|---|---|---|
+| 80 / 100 | %80 | **0,711** | 1 |
+| 8 / 10 | %80 | **0,490** | 2 |
+| 2 / 2 | %100 | **0,342** | 3 |
+| 1 / 1 | %100 | **0,207** | 4 |
+
+Sonuç: **çok ve net oy**, **az ve şanslı oya** karşı adil biçimde öne geçer.
+
+### 5) Benzer içerik
+
+İki içerik, tür/etiket vektörleri arasındaki açıyla karşılaştırılır:
+
+$$
+\text{benzerlik}(a,b)=\cos\theta=\frac{\vec a\cdot\vec b}{\lVert\vec a\rVert\,\lVert\vec b\rVert}
+$$
+
+Örnek: eksenler (fantezi, aksiyon, romantik) olsun. $\vec a=(1,1,0)$, $\vec b=(1,1,1)$ için
+
+$$
+\cos\theta=\frac{2}{\sqrt2\cdot\sqrt3}\approx 0{,}816
+$$
+
+### 6) Hepsi bir arada
+
+```mermaid
+flowchart LR
+    A[Okuma ve izleme sinyalleri] --> F[Skor S]
+    B["Tazelik e^(-λt)"] --> F
+    C["Topluluk güveni W"] --> F
+    D["Benzerlik cos θ"] --> F
+    F --> R[Sana özel sıralama]
+```
+
+---
+
+## Tasarım ilkeleri
+
+| İlke | Uygulama |
+|---|---|
+| **Önce okuma** | Arayüz içeriğin önüne geçmez; tipografi ve boşluk önceliklidir |
+| **Tutarlı kimlik** | Tüm ürünler aynı dili konuşur, her biri kendi karakterini taşır |
+| **Her durumda dayanıklılık** | Yükleniyor, boş, hata ve dar ekran halleri baştan düşünülür |
+| **Erişilebilirlik** | Okunabilir kontrast, klavye ve ekran okuyucu desteği hedeflenir |
+| **Hız hissi** | Önce içerik, sonra süs |
+
+---
+
+## Teknoloji — çok kısa
+
+| Katman | Kısaca |
+|---|---|
+| Sunucu | Python tabanlı güçlü bir web çatısı |
+| Web | Modern, bileşen tabanlı arayüz teknolojileri |
+| Mobil | Flutter ile yerel Android deneyimi |
+| Veri | İlişkisel veritabanı ve önbellek |
+| Akıllı özellikler | Yapay zekâ destekli içerik araçları |
+
+> Ayrıntılar kasıtlı olarak paylaşılmaz. Bu bölüm "kutunun üstündeki özellik listesi" düzeyindedir.
+
+---
+
+## Güven ve gizlilik
+
+- Kullanıcı verisi **ürünün kendisi için** kullanılır.
+- Kimlik bilgileri ve gizli anahtarlar hiçbir zaman herkese açık depolarda tutulmaz.
+- Yeni ve hassas özellikler, hazır oluncaya kadar **kapalı** bekler.
+- Yazarların içeriği yazarlarınındır.
+
+---
+
+## Sık sorulanlar
+
+<details>
+<summary><b>NovZon ücretsiz mi?</b></summary>
+
+Güncel kapsam ve seçenekler için [novzon.net](https://novzon.net) adresine bakın.
+</details>
+
+<details>
+<summary><b>iOS uygulaması var mı?</b></summary>
+
+Mobil uygulama şu an Android içindir. Güncel bilgi: [novzon.net/android](https://novzon.net/android/).
+</details>
+
+<details>
+<summary><b>Kaynak kod açık mı?</b></summary>
+
+Hayır. Bu depo tanıtım amaçlıdır ve açık kaynak lisansı sunmaz.
+</details>
+
+<details>
+<summary><b>Yazar olmak için ne gerekir?</b></summary>
+
+Bir hesap yeterli bir başlangıçtır. Studio erişimi ve yayın kuralları site üzerinde açıklanır.
+</details>
+
+<details>
+<summary><b>Bir sorun ya da öneri bildirmek istiyorum.</b></summary>
+
+[novzon.net](https://novzon.net) üzerindeki iletişim kanallarını kullanabilirsiniz.
+</details>
+
+---
+
+## Yol haritası
+
+```mermaid
+timeline
+    title NovZon yönü
+    Bugün : Okuma ve yayın çekirdeği
+          : Anime ve topluluk
+          : Android uygulaması
+    Sıradaki : Daha derin kişiselleştirme
+             : Gelişmiş okuma deneyimi
+    Ufukta : Daha zengin yazar araçları
+           : Yeni medya türleri
+```
+
+> Yol haritası bir **niyet beyanıdır**, takvim taahhüdü değildir.
+
+---
+
+## İletişim
+
+| | |
+|---|---|
+| 🌐 Web | [novzon.net](https://novzon.net) |
+| 📱 Android | [novzon.net/android](https://novzon.net/android/) |
+| 🧩 Geliştirici | [novzon.net/developers](https://novzon.net/developers/) |
+
+<div align="center">
+
+**NovZon** — hikâyeler burada buluşur.
+
+<sub>© NovZon. Bu depo tanıtım amaçlıdır; kaynak kod içermez ve açık kaynak lisansı sunmaz.</sub>
+
+</div>
